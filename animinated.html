@@ -1,0 +1,276 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thanga Priya | Portfolio</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #0f172a;
+        color: white;
+      }
+
+      /* NAVBAR */
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 10%;
+        background: #020617;
+        position: sticky;
+        top: 0;
+      }
+
+      nav h2 {
+        color: #38bdf8;
+      }
+
+      nav ul {
+        display: flex;
+        gap: 20px;
+        list-style: none;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+      }
+
+      /* HERO */
+
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+      }
+
+      .hero h1 {
+        font-size: 60px;
+      }
+
+      .hero span {
+        color: #38bdf8;
+      }
+
+      .typing {
+        font-size: 22px;
+        margin-top: 10px;
+        height: 30px;
+      }
+
+      .btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: #38bdf8;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      /* SECTIONS */
+
+      section {
+        padding: 80px 10%;
+      }
+
+      .title {
+        text-align: center;
+        font-size: 35px;
+        margin-bottom: 40px;
+      }
+
+      /* SKILLS */
+
+      .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+      }
+
+      .skill {
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        transition: 0.3s;
+      }
+
+      .skill:hover {
+        transform: translateY(-8px);
+        background: #38bdf8;
+        color: black;
+      }
+
+      /* PROJECTS */
+
+      .projects {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .card {
+        background: #1e293b;
+        padding: 25px;
+        border-radius: 12px;
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+      }
+
+      /* CONTACT */
+
+      .contact {
+        text-align: center;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: #020617;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <h2>Portfolio</h2>
+
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+
+    <div class="hero">
+      <h1>Hi I'm <span>Thanga Priya</span></h1>
+
+      <div class="typing" id="typing"></div>
+
+      <button class="btn">Download Resume</button>
+    </div>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+      <h2 class="title">About Me</h2>
+
+      <p style="text-align: center; max-width: 700px; margin: auto">
+        I am a passionate developer interested in Web Development, Cloud
+        Computing and building modern web applications.
+      </p>
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+      <h2 class="title">Skills</h2>
+
+      <div class="skills">
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">React</div>
+        <div class="skill">Git</div>
+        <div class="skill">Oracle Cloud</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+      <h2 class="title">Projects</h2>
+
+      <div class="projects">
+        <div class="card">
+          <h3>IMDB Clone</h3>
+          <p>Movie search application using API.</p>
+        </div>
+
+        <div class="card">
+          <h3>Portfolio Website</h3>
+          <p>Personal responsive developer portfolio.</p>
+        </div>
+
+        <div class="card">
+          <h3>Todo App</h3>
+          <p>Task manager using JavaScript.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+      <h2 class="title">Contact</h2>
+
+      <div class="contact">
+        <p>Email: yourmail@gmail.com</p>
+        <p>GitHub: github.com/yourname</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Thanga Priya</p>
+    </footer>
+
+    <script>
+      /* Typing Animation */
+
+      const text = ["Web Developer", "Cloud Enthusiast", "Frontend Developer"];
+
+      let count = 0;
+      let index = 0;
+      let currentText = "";
+      let letter = "";
+
+      function type() {
+        if (count === text.length) {
+          count = 0;
+        }
+
+        currentText = text[count];
+
+        letter = currentText.slice(0, ++index);
+
+        document.getElementById("typing").textContent = letter;
+
+        if (letter.length === currentText.length) {
+          count++;
+          index = 0;
+        }
+
+        setTimeout(type, 120);
+      }
+
+      type();
+    </script>
+  </body>
+</html>
+```
